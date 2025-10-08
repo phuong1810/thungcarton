@@ -296,7 +296,7 @@ class Functions
     }
 
     /* Format money */
-    public function formatMoney($price = 0, $unit = '$', $html = false)
+    public function formatMoney($price = 0, $unit = 'đ', $html = false)
     {
         $str = '';
 
@@ -1987,6 +1987,34 @@ class Functions
         return $str;
     }
 
+     /* Get Product */
+     public function getProduct($id = 0, $element = '', $table = '', $type = '')
+     {
+         if ($id) {
+             $temps = $this->d->rawQueryOne("select id_product from #_" . $table . " where type = ? and id = ?", array($type,$id));
+             $arr_product = explode(',', $temps['id_product']);
+             for($i=0;$i<count($arr_product);$i++) $temp[$i]=$arr_product[$i];
+         }
+
+         $row_tags = $this->cache->get("select namevi, id from #_product_list where type = ? order by numb,id desc", array($type), "result", 7200);
+
+         $str = '<select id="' . $element . '" name="' . $element . '[]" class="select multiselect" multiple="multiple" >';
+         for($i=0;$i<count($row_tags);$i++)
+         {
+             if(isset($temp) && count($temp) > 0)
+             {
+                 if(in_array($row_tags[$i]['id'],$temp)) $selected = 'selected="selected"';
+                 else $selected = '';
+             }
+             else
+             {
+                 $selected = '';
+             }
+             $str .= '<option value="'.$row_tags[$i]["id"].'" '.$selected.' /> '.$row_tags[$i]["namevi"].'</option>';
+         }
+         $str .= '</select>';
+         return $str;
+     }
     /* Get tags */
     public function getTour($id = 0, $element = '', $table = '', $type = '')
     {

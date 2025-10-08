@@ -5,7 +5,6 @@ if (!empty($hoatdongsub)) { ?>
     <div class="wrap-content">
         <div class="title-global">
             <div class="box-ttl">
-                <div class="ttl">BĂNG KEO THẦN SƠN</div>
                 <div class="ttl2"><?= (!empty($titleCate)) ? $titleCate : @$titleMain ?></div>
             </div>
         </div>

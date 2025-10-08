@@ -1,37 +1,8 @@
-
-<?php if(count($gioithieu)){ ?>
-    <div class="wrap-about">
-        <div class="wrap-content">
-            <div class="title-global">
-                <div class="ttl"><span>Về chúng tôi</span></div>
-                <div class="ttl2"><?= $func->decodeHtmlChars($gioithieu['name' . $lang]) ?></div>
-            </div>
-            <div class="row">
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6">
-
-                    <?php if(count($bvgioithieu)){ ?>
-                        <ul class="bvgioithieu">
-                        <?php foreach ($bvgioithieu as $k=>$v) { ?>
-                            <li class="it-bvgioithieu">
-                                <div class="numb"><?=$k+1?></div>
-                                <div class="ttl"><?=$v['name'.$lang]?></div>
-                                <div class="desc"><?=$v['desc'.$lang]?></div>
-                            </li>
-                        <?php } ?>
-                        </ul>
-                    <?php } ?>
-                </div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6">
-                    <div class="img-about">
-                        <?= $func->getImage(['sizes' => '510x510x1', 'isWatermark' => false, 'prefix' => 'product', 'upload' => UPLOAD_NEWS_L, 'image' => $gioithieu['photo'], 'alt' => $gioithieu['name' . $lang]]) ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-<?php } ?>
 <div class="content-static">
+    <div class="title-global title-global--center">
+
+        <h2 class="ttl2"><?= $static['name' . $lang] ?></h2>
+    </div>
     <div class="wrap-content">
         <?php if (!empty($static)) { ?>
             <div class="content-main w-clear wrap-content"><?= $func->decodeHtmlChars($static['content' . $lang]) ?></div>
@@ -42,89 +13,145 @@
         <?php } ?>
     </div>
 </div>
-<?php if (!empty($faq) || !empty($tuvan)) { ?>
-    <div class="wrap-tuvan">
-        <div class="wrap-content">
-            <div class="row">
-                <div class="col-12 col-md-7">
-                    <div class="wrap-faq" id="cauhoithuonggap">
-                        <div class="title-global">
-                            <h2 class="ttl2">Câu hỏi thường gặp? </h2>
-                            <p class="txt"><?=$optsetting['cauhoi']?></p>
-                        </div>
-                        <div class="box-faq">
-                            <?php foreach($faq as $k=>$v){?>
-                                <div class="js-faq">
-                                    <p class="ttl js-faq-link <?=($k==0)?'is-active':''?>"><span><?=$k+1?>. <?=$v['name'.$lang]?></span></p>
-                                    <div class="desc js-faq-content" style="<?=($k==0)?'display: block;':''?>">
-                                        <?= $func->decodeHtmlChars($v['desc' . $lang]) ?>
-                                    </div>
-                                </div>
-                            <?php } ?>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-5">
-                    <div class="box-tuvan" id="cauhoithuonggap">
-                        <div class="title-global">
-                            <h2 class="ttl2">Bạn cần tư vấn ?</h2>
-                            <p class="txt"><?=$optsetting['tuvan']?></p>
-                        </div>
-                        <div class="box-nhanvien">
-                            <?php foreach($tuvan as $k=>$v){
-                                $opttuvan = (!empty($v['options'])) ? json_decode($v['options'], true) : null;
-                            ?>
-                                <div class="item-nhanvien">
-                                    <div class="img-thumb">
-                                        <?= $func->getImage(['class' => 'lazy w-100', 'sizes' => '150x150x1', 'upload' => UPLOAD_NEWS_L, 'image' => $v['photo'], 'alt' => $v['name' . $lang]]) ?>
-                                    </div>
-                                    <div class="nv-info">
-                                        <p class="nv-desc"><span><?=$v['desc'.$lang]?></span></p>
-                                        <p class="nv-ttl"><span><?=$v['name'.$lang]?></span></p>
-                                        <p class="nv-hotline"><a href="tel:<?= $func->parsePhone($opttuvan['hotline']) ?>">HOTLINE: <?=$opttuvan['hotline']?></a></p>
-                                        <div class="nv-btn">
-                                            <a href="tel:<?= $func->parsePhone($opttuvan['goingay']) ?>">Gọi ngay</a>
-                                            <a href="https://zalo.me/<?= $func->parsePhone($opttuvan['zalo']) ?>">Chat Zalo</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php } ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-<?php } ?>
 
-<?php if (!empty($hoatdong)) { ?>
-    <div class="wrap-hoatdong">
-        <div class="wrap-content">
-            <div class="row">
-                <div class="col-12 col-sm-12 col-md-4">
-                    <div class="title-global">
-                        <div class="ttl"><?=$bvhoatdong['name'.$lang]?></div>
-                        <div class="ttl2"><?=$bvhoatdong['desc'.$lang]?></div>
-                        <div class="desc"><?=$bvhoatdong['content'.$lang]?></div>
-                        <div class="box-btn">
-                            <div class="c-btn"><a href="hoat-dong" target="_blank"><span>Tìm hiểu thêm</span></a></div>
-                        </div>
+<?php if(count($quytrinh)){ ?>
+<div class="wrap-quytrinh">
+    <div class="wrap-content">
+        <div class="ttl-quytrinh">
+            <h2 class="ttl">Quy Trình Đặt Sản Xuất</h2>
+            <p class="ttl-desc">THÙNG CARTON THEO YÊU CẦU</p>
+        </div>
+        <div class="box-quytrinh">
+            <?php foreach ($quytrinh as $key => $v) { ?>
+                <div class="item-quytrinh col-12 col-sm-12 col-md-6 col-lg-4">
+                    <div class="_img">
+                        <?= $func->getImage(['class' => 'w-100', 'sizes' => '150x150x1', 'upload' => UPLOAD_NEWS_L, 'image' => $v['photo'], 'alt' => $v['name' . $lang]]) ?>
+                    </div>
+                    <div class="_content">
+                        <h3><?=$v['name'.$lang]?></h3>
+                        <p><?=$v['desc'.$lang]?></p>
                     </div>
                 </div>
-                <div class="col-12 col-sm-12 col-md-8">
-                    <div class="row lst-hoatdong">
-                        <?php foreach($hoatdong as $k => $v) {?>
-                            <div class="col-6 col-sm-6">
-                                <div class="item-hoatdong">
-                                    <a data-fancybox href="<?= UPLOAD_PHOTO_L.$v['photo'] ?>" title="<?= $v['name' . $lang] ?>">
-                                        <?= $func->getImage(['class' => 'lazy w-100', 'sizes' => '470x500x1', 'upload' => UPLOAD_PHOTO_L, 'image' => $v['photo'], 'alt' => $v['name' . $lang]]) ?>
-                                    </a>
-                                </div>
-                            </div>
-                        <?php } ?>
+            <?php } ?>
+            <div class="clear"></div>
+        </div>
+    </div>
+</div>
+<?php } ?>
+<?php if(count($banner)){ ?>
+<a class="wrap-banner" href="<?=$banner['link']?>">
+    <?= $func->getImage(['class' => 'w-100', 'sizes' => '', 'upload' => UPLOAD_PHOTO_L, 'image' => $banner['photo'], 'alt' => 'banner']) ?>
+</a>
+<?php } ?>
+<?php if(count($visao)){ ?>
+    <div class="wrap-visao">
+        <div class="wrap-content">
+            <div class="box-visao">
+                <div class="top-visao row">
+                    <div class=" col-12 col-sm-6 col-md-5">
+                        <div class="ttl-visao">VÌ SAO <br>CHỌN CHÚNG TÔI?</div>
+                        <a class="btn-visao" href="gioi-thieu">Xem Chi Tiết >></a>
                     </div>
+                    <div class="desc-visao col-12 col-sm-6 col-md-7"><?=$optsetting['cauhoi']?></div>
+                </div>
+                <div class="visao">
+                    <ul class="row">
+                        <?php foreach ($visao as $k=>$v) { ?>
+                            <li class="col-6 col-sm-6 col-md-3 it-visao2">
+                                <a class="it-visao" href="<?=$v['link']?>">
+                                    <div class="img-thumb">
+                                        <span class="">
+                                            <?= $func->getImage(['class' => '', 'sizes' => '75x75x1', 'upload' => UPLOAD_NEWS_L, 'image' => $v['photo'], 'alt' => $v['name' . $lang]]) ?>
+                                        </span>
+                                    </div>
+                                    <h3 class="ttl"><?=$v['name'.$lang]?></h3>
+                                    <p class="desc">
+                                        <?=$v['desc'.$lang]?>
+                                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="17" cy="17" r="17" fill="#FFCC0B"/>
+                                        <path d="M25 17L20 14.1132V19.8868L25 17ZM9 17V17.5H20.5V17V16.5H9V17Z" fill="white"/>
+                                        </svg>
+
+                                    </p>
+                                </a>
+                            </li>
+                        <?php } ?>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 <?php } ?>
+<div class="wrap-dktuvan mb-100">
+    <div class="wrap-content">
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-6 col-right">
+                <ul class="tt-dktuvan">
+                    <li class="ic-dktuvan01">Địa chỉ: <?=$optsetting['address']?></li>
+                    <li class="ic-dktuvan02">Điện thoại: <?=$optsetting['hotline']?></li>
+                    <li class="ic-dktuvan03">Email: <?=$optsetting['email']?></li>
+                </ul>
+                <ul class="tt-dktuvan02">
+                    <li>
+                        <a href="https://zalo.me/<?= $func->parsePhone($optsetting['zalo']) ?>"> <img src="assets/images/img-info01.jpg" alt=""></a>
+                    </li>
+                    <li>
+                        <a href="tel:<?= $func->parsePhone($optsetting['hotline']) ?>"> <img src="assets/images/img-info02.jpg" alt=""></a>
+                    </li>
+                    <li>
+                        <a href="<?= $optsetting['fanpage'] ?>"> <img src="assets/images/img-info02.jpg" alt=""></a>
+                    </li>
+                </ul>
+
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-left">
+                <div class="name-dktuvan">Đăng ký tư vấn báo giá</div>
+                <div class="desc-dktuvan">Nhập thông tin vào form để chúng tôi liên hệ báo giá sớm nhất ngay hôm nay</div>
+                <form class="form-tuvan validation-tuvan" novalidate method="post" action="" enctype="multipart/form-data">
+                    <div class="form-row">
+                        <div class="col-12 col-md-6 tuvan-input">
+                            <label>Họ và tên</label>
+                            <input type="text" class="form-control" id="name-tuvan" name="dataTuvan[name]" placeholder="Họ và tên">
+                        </div>
+                        <div class="col-12 col-md-6 tuvan-input">
+                            <label>Số điện thoại</label>
+                            <input type="text" class="form-control" id="phone-tuvan" name="dataTuvan[phone]" placeholder="Số điện thoại">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-12 col-md-6 tuvan-input">
+                            <label>Email</label>
+                            <input type="email" class="form-control" id="email-tuvan" name="dataTuvan[email]" placeholder="Email" required />
+                            <div class="invalid-feedback"><?= vuilongnhapdiachiemail ?></div>
+                        </div>
+                        <div class="col-12 col-md-6 tuvan-input">
+                            <label>Chọn sản phẩm</label>
+                            <select id="dichvu" class="form-control" name="dataTuvan[dichvu]">
+                                <option value="">-- Sản phẩm quan tâm --</option>
+                                <option value="Thùng Carton">Thùng Carton</option>
+                                <option value="In Thùng Carton">In Thùng Carton</option>
+                                <option value="Thùng Carton Cán Màng">Thùng Carton Cán Màng</option>
+                                <?php foreach($dichvu as $v) {?>
+                                    <option value="<?= $v['name' . $lang] ?>"><?= $v['name' . $lang] ?></option>
+                                <?php } ?>
+                            </select>
+                            <div class="invalid-feedback"><?= vuilongnhapdiachiemail ?></div>
+                        </div>
+                    </div>
+                    <div class="tuvan-input">
+                        <label>Nội dung</label>
+                        <textarea class="form-control" id="content-tuvan" name="dataTuvan[content]" placeholder="Nội dung"></textarea>
+                        <div class="invalid-feedback"><?= vuilongnhapnoidung ?></div>
+                    </div>
+                    <input type="hidden" name="check_spam_tuvan">
+
+                    <div class="tuvan-button">
+                        <button type="submit"  name="submit-tuvan" value="Gửi thông tin"><span>Gửi thông tin</span></button>
+                    </div>
+                </form>
+                <div class="img-thung"><img src="assets/images/img-thung.png" alt=""></div>
+            </div>
+
+        </div>
+    </div>
+</div>

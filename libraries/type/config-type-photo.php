@@ -29,6 +29,17 @@ $config['photo']['photo_static'][$nametype]['height'] = 50;
 $config['photo']['photo_static'][$nametype]['thumb'] = '120x100x1';
 $config['photo']['photo_static'][$nametype]['img_type'] = '.jpg|.gif|.png|.jpeg|.gif';
 
+
+/* Banner */
+$nametype = "banner";
+$config['photo']['photo_static'][$nametype]['title_main'] = "Banner";
+$config['photo']['photo_static'][$nametype]['check'] = array("hienthi" => "Hiển thị");
+$config['photo']['photo_static'][$nametype]['link'] = true;
+$config['photo']['photo_static'][$nametype]['images'] = true;
+$config['photo']['photo_static'][$nametype]['width'] = 1920*2;
+$config['photo']['photo_static'][$nametype]['height'] = 495*2;
+$config['photo']['photo_static'][$nametype]['thumb'] = '120x100x1';
+$config['photo']['photo_static'][$nametype]['img_type'] = '.jpg|.gif|.png|.jpeg|.gif';
 /* Popup */
 // $nametype = "popup";
 // $config['photo']['photo_static'][$nametype]['title_main'] = "Popup";
@@ -47,21 +58,21 @@ $config['photo']['man_photo'][$nametype]['title_main_photo'] = "Slideshow";
 $config['photo']['man_photo'][$nametype]['check_photo'] = array("hienthi" => "Hiển thị");
 $config['photo']['man_photo'][$nametype]['number_photo'] = 2;
 $config['photo']['man_photo'][$nametype]['images_photo'] = true;
-$config['photo']['man_photo'][$nametype]['images_photo2'] = true;
+// $config['photo']['man_photo'][$nametype]['images_photo2'] = true;
 $config['photo']['man_photo'][$nametype]['avatar_photo'] = true;
 $config['photo']['man_photo'][$nametype]['link_photo'] = true;
-$config['photo']['man_photo'][$nametype]['video_photo'] = true;
-$config['photo']['man_photo'][$nametype]['name_photo'] = true;
-$config['photo']['man_photo'][$nametype]['desc_photo'] = true;
-$config['photo']['man_photo'][$nametype]['content_photo'] = true;
-$config['photo']['man_photo'][$nametype]['width_photo'] = 1440;
-$config['photo']['man_photo'][$nametype]['height_photo'] = 628;
+// $config['photo']['man_photo'][$nametype]['video_photo'] = true;
+// $config['photo']['man_photo'][$nametype]['name_photo'] = true;
+// $config['photo']['man_photo'][$nametype]['desc_photo'] = true;
+// $config['photo']['man_photo'][$nametype]['content_photo'] = true;
+$config['photo']['man_photo'][$nametype]['width_photo'] = 1920;
+$config['photo']['man_photo'][$nametype]['height_photo'] = 745;
 $config['photo']['man_photo'][$nametype]['thumb_photo'] = '200x100x1';
 $config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jpeg|.gif';
 
 /* Đối tác */
-$nametype = "doitac";
-$config['photo']['man_photo'][$nametype]['title_main_photo'] = "Đối tác";
+$nametype = "thuonghieu";
+$config['photo']['man_photo'][$nametype]['title_main_photo'] = "Thương hiệu";
 $config['photo']['man_photo'][$nametype]['check_photo'] = array("hienthi" => "Hiển thị");
 $config['photo']['man_photo'][$nametype]['number_photo'] = 5;
 $config['photo']['man_photo'][$nametype]['images_photo'] = true;
@@ -72,6 +83,7 @@ $config['photo']['man_photo'][$nametype]['width_photo'] = 217;
 $config['photo']['man_photo'][$nametype]['height_photo'] = 120;
 $config['photo']['man_photo'][$nametype]['thumb_photo'] = '175x95x2';
 $config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jpeg|.gif';
+
 
 /* Hoạt động */
 $nametype = "hoatdong";
@@ -84,11 +96,26 @@ $config['photo']['man_photo'][$nametype]['width_photo'] = 470*2;
 $config['photo']['man_photo'][$nametype]['height_photo'] = 500*2;
 $config['photo']['man_photo'][$nametype]['thumb_photo'] = '200x100x1';
 $config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jpeg|.gif';
-
+$config['photo']['man_photo'][$nametype]['video_photo'] = true;
+$config['photo']['man_photo'][$nametype]['name_photo'] = true;
 
 /* Slideshow About */
 $nametype = "gioi-thieu";
 $config['photo']['man_photo'][$nametype]['title_main_photo'] = "Slideshow Giới thiệu";
+$config['photo']['man_photo'][$nametype]['check_photo'] = array("hienthi" => "Hiển thị");
+$config['photo']['man_photo'][$nametype]['number_photo'] = 2;
+$config['photo']['man_photo'][$nametype]['images_photo'] = true;
+$config['photo']['man_photo'][$nametype]['avatar_photo'] = true;
+$config['photo']['man_photo'][$nametype]['link_photo'] = true;
+$config['photo']['man_photo'][$nametype]['name_photo'] = true;
+$config['photo']['man_photo'][$nametype]['width_photo'] = 1920;
+$config['photo']['man_photo'][$nametype]['height_photo'] = 1080;
+$config['photo']['man_photo'][$nametype]['thumb_photo'] = '200x100x1';
+$config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jpeg|.gif';
+
+/* Slideshow About */
+$nametype = "bao-gia";
+$config['photo']['man_photo'][$nametype]['title_main_photo'] = "Slideshow Báo giá";
 $config['photo']['man_photo'][$nametype]['check_photo'] = array("hienthi" => "Hiển thị");
 $config['photo']['man_photo'][$nametype]['number_photo'] = 2;
 $config['photo']['man_photo'][$nametype]['images_photo'] = true;
@@ -128,3 +155,15 @@ $config['photo']['man_photo'][$nametype]['width_photo'] = 1920;
 $config['photo']['man_photo'][$nametype]['height_photo'] = 1080;
 $config['photo']['man_photo'][$nametype]['thumb_photo'] = '200x100x1';
 $config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jpeg|.gif';
+// /* Mạng xã hội */
+// $nametype = "bannersp";
+// $config['photo']['man_photo'][$nametype]['title_main_photo'] = "Banner sản phẩm";
+// $config['photo']['man_photo'][$nametype]['check_photo'] = array("hienthi" => "Hiển thị");
+// $config['photo']['man_photo'][$nametype]['number_photo'] = 4;
+// $config['photo']['man_photo'][$nametype]['images_photo'] = true;
+// $config['photo']['man_photo'][$nametype]['avatar_photo'] = true;
+// $config['photo']['man_photo'][$nametype]['link_photo'] = true;
+// $config['photo']['man_photo'][$nametype]['width_photo'] = 375;
+// $config['photo']['man_photo'][$nametype]['height_photo'] = 300;
+// $config['photo']['man_photo'][$nametype]['thumb_photo'] = '200x100x1';
+// $config['photo']['man_photo'][$nametype]['img_type_photo'] = '.jpg|.gif|.png|.jpeg|.gif';

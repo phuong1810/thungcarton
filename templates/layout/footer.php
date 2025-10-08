@@ -2,37 +2,40 @@
     <div class="container">
         <div class="row justify-content-between">
             <div class="col-12 col-sm-12 col-md-6 cont-foot1">
-                <div class="title-footer"><?=$footer['name'.$lang]?></div>
-                <a class="logo-footer" href="">
-                    <?= $func->getImage(['sizes' => '', 'upload' => UPLOAD_NEWS_L, 'image' => $footer['photo'], 'alt' => $setting['name' . $lang]]) ?>
-                </a>
-                <div class="cont-footer">
-                    <?= $func->decodeHtmlChars($footer['content' . $lang]) ?>
-                </div>
-            </div>
-            <div class="col-12 col-sm-12 col-md-6 cont-foot2">
-                <div class="title-footer">TƯ VẤN ĐẶT HÀNG</div>
-                <div class="info-footer">
-                    <div class="d-flex align-items-center justify-content-between info-footer--v2">
-                        <div class="phone-footer"><?=$optsetting['phone']?></div>
-                        <div class="email-footer"><?=$optsetting['email2']?><br><?=$optsetting['email3']?></div>
-                        <div class="gopy-footer">Góp ý về dịch vụ<br><a href="tel:<?=preg_replace('/[^0-9]/','',$optsetting['hotline']);?>"><?=$optsetting['hotline']?></a></div>
-                    </div>
-                </div>
-                <div class="dslienhe">
-                    <?php foreach($dslienhe as $v) {?>
-                        <div class="item-ds">
-                            <a href="tel:<?=preg_replace('/[^0-9]/','',$v['desc'.$lang]);?>">
-                                <img onerror="this.src='<?=THUMBS?>/39x39x1/assets/images/noimage.png';" src="<?=THUMBS?>/39x39x1/<?=UPLOAD_NEWS_L.$v['photo']?>" alt="<?=$v['name'.$lang]?>">
-                                <div class="title">
-                                    <p class="titl"><?=$v['name'.$lang]?></p>
-                                    <p><?=$v['desc'.$lang]?></p>
+                <div class="title-footer">THƯƠNG HIỆU THÀNH VIÊN</div>
+                <div class="thuonghieutv">
+                    <?php foreach($thuonghieu as $v) { ?>
+                        <div>
+                            <a href="<?=$v['link']?>" target="_blank" title="<?=$v['ten'.$lang]?>">
+                                <div class="img">
+                                    <img onerror="this.src='<?=THUMBS?>/92x92x1/assets/images/noimage.png';" src="<?=THUMBS?>/92x92x1/<?=UPLOAD_PHOTO_L.$v['photo']?>" alt="<?=$v['ten'.$lang]?>" title="<?=$v['ten'.$lang]?>"/>
                                 </div>
                             </a>
                         </div>
                     <?php } ?>
                 </div>
+                <div class="cont-footer">
+                    <?= $func->decodeHtmlChars($footer['content' . $lang]) ?>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 cont-foot2">
+                <div class="title-footer">THÔNG TIN LIÊN HỆ</div>
+                <div class="info-footer">
+                    <div class="info-footer-li">Địa chỉ: <?=$optsetting['address']?></div>
+                    <div class="info-footer-li">Hotline: <?=$optsetting['hotline']?></div>
+                    <div class="info-footer-li">Email: <?=$optsetting['email']?></div>
+                    <div class="info-footer-li">MST: <?=$optsetting['mst']?></div>
+                    <div class="info-footer-li">Website: <?=$optsetting['website']?></div>
 
+                </div>
+                <div class="note">
+                    <p>
+                    Chúng tôi không thực hiện bất kì yêu cầu nâng giá, kê giá từ phía khách hàng và nhân viên.
+                    </p>
+                    <p>
+                    We will not do any requests to raise prices, adjust prices from both the customer and the staff
+                    </p>
+                </div>
             </div>
             <div class="col-12 col-sm-12 col-md-6 cont-foot3">
                 <div class="title-footer">HƯỚNG DẪN VÀ THÔNG TIN</div>
@@ -47,8 +50,6 @@
                         <li><a href="<?=$v[$sluglang]?>" title="<?=$v['name'.$lang]?>"><span>- <?=$v['name'.$lang]?></span></a></li>
                     <?php } } ?>
                 </ul>
-                <div class="title-footer">HỢP TÁC & TÀI TRỢ</div>
-                <div class="cont-hoptac"> <?= $func->decodeHtmlChars($optsetting['hoptac']) ?></div>
             </div>
             <div class="col-12 col-sm-12 col-md-6 cont-foot4">
                 <div class="row">
@@ -56,19 +57,15 @@
                         <div class="title-footer">PHƯƠNG THỨC THANH TOÁN</div>
                         <img class="mb24" src="assets/images/phuongthuc.png" alt="Thanh toán được chấp nhận">
                     </div>
-
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+                        <div class="title-footer">TÌM ĐỒNG ĐỘI</div>
+                        <img src="assets/images/timdongdoi.png" alt="Thanh toán được chấp nhận">
+                    </div>
                 </div>
 
 
             </div>
         </div>
-        <div class="wrap-address">
-            <div class="row justify-content-between">
-                <div class="col-12 col-sm-6 col-12--v2"><div class="item"><span>Văn Phòng: </span><?=$optsetting['vanphong']?></div></div>
-                <div class="col-12 col-sm-6"><div class="item"><span>Xưởng sản xuất: </span><?=$optsetting['xuongsanxuat']?></div></div>
-            </div>
-        </div>
-
         <div class="copyright">
             <?=$optsetting['copyright']?>
         </div>

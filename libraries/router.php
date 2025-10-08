@@ -93,24 +93,36 @@ require_once LIBRARIES . "lang/$lang.php";
 $requick = array(
 
     /* Sản phẩm */
-    array("tbl" => "product_list", "field" => "idl", "source" => "product", "com" => "san-pham", "type" => "san-pham"),
-    array("tbl" => "product_cat", "field" => "idc", "source" => "product", "com" => "san-pham", "type" => "san-pham"),
-    array("tbl" => "product_item", "field" => "idi", "source" => "product", "com" => "san-pham", "type" => "san-pham"),
-    array("tbl" => "product_sub", "field" => "ids", "source" => "product", "com" => "san-pham", "type" => "san-pham"),
-    array("tbl" => "product_brand", "field" => "idb", "source" => "product", "com" => "thuong-hieu", "type" => "san-pham"),
-    array("tbl" => "product", "field" => "id", "source" => "product", "com" => "san-pham", "type" => "san-pham", "menu" => true),
+    array("tbl" => "product_list", "field" => "idl", "source" => "product", "com" => "thung-carton", "type" => "thung-carton"),
+    array("tbl" => "product_cat", "field" => "idc", "source" => "product", "com" => "thung-carton", "type" => "thung-carton"),
+    array("tbl" => "product_item", "field" => "idi", "source" => "product", "com" => "thung-carton", "type" => "thung-carton"),
+    array("tbl" => "product_sub", "field" => "ids", "source" => "product", "com" => "thung-carton", "type" => "thung-carton"),
+    array("tbl" => "product_brand", "field" => "idb", "source" => "product", "com" => "thuong-hieu", "type" => "thung-carton"),
+    array("tbl" => "product", "field" => "id", "source" => "product", "com" => "thung-carton", "type" => "thung-carton", "menu" => true),
     /* Tags */
-    // array("tbl" => "tags", "tbltag" => "product", "field" => "id", "source" => "tags", "com" => "tags-san-pham", "type" => "san-pham", "menu" => true),
+    // array("tbl" => "tags", "tbltag" => "product", "field" => "id", "source" => "tags", "com" => "tags-thung-carton", "type" => "thung-carton", "menu" => true),
     // array("tbl" => "tags", "tbltag" => "news", "field" => "id", "source" => "tags", "com" => "tags-tin-tuc", "type" => "tin-tuc", "menu" => true),
+    array("tbl" => "product_list", "field" => "idl", "source" => "product", "com" => "in-thung-carton", "type" => "in-thung-carton"),
+    array("tbl" => "product_cat", "field" => "idc", "source" => "product", "com" => "in-thung-carton", "type" => "in-thung-carton"),
+    array("tbl" => "product_item", "field" => "idi", "source" => "product", "com" => "in-thung-carton", "type" => "in-thung-carton"),
+    array("tbl" => "product_sub", "field" => "ids", "source" => "product", "com" => "in-thung-carton", "type" => "in-thung-carton"),
+    array("tbl" => "product_brand", "field" => "idb", "source" => "product", "com" => "thuong-hieu", "type" => "in-thung-carton"),
+    array("tbl" => "product", "field" => "id", "source" => "product", "com" => "in-thung-carton", "type" => "in-thung-carton", "menu" => true),
 
+    array("tbl" => "product_list", "field" => "idl", "source" => "product", "com" => "thung-carton-can-mang", "type" => "thung-carton-can-mang"),
+    array("tbl" => "product_cat", "field" => "idc", "source" => "product", "com" => "thung-carton-can-mang", "type" => "thung-carton-can-mang"),
+    array("tbl" => "product_item", "field" => "idi", "source" => "product", "com" => "thung-carton-can-mang", "type" => "thung-carton-can-mang"),
+    array("tbl" => "product_sub", "field" => "ids", "source" => "product", "com" => "thung-carton-can-mang", "type" => "thung-carton-can-mang"),
+    array("tbl" => "product_brand", "field" => "idb", "source" => "product", "com" => "thuong-hieu", "type" => "thung-carton-can-mang"),
+    array("tbl" => "product", "field" => "id", "source" => "product", "com" => "thung-carton-can-mang", "type" => "thung-carton-can-mang", "menu" => true),
     /* Thư viện ảnh */
     array("tbl" => "news", "field" => "id", "source" => "news", "com" => "hoat-dong", "type" => "hoat-dong", "menu" => true),
 
-    array("tbl" => "news", "field" => "id", "source" => "news", "com" => "dich-vu", "type" => "dich-vu", "menu" => true),
+    array("tbl" => "news", "field" => "id", "source" => "news", "com" => "bao-gia", "type" => "bao-gia", "menu" => true),
     array("tbl" => "news", "field" => "id", "source" => "news", "com" => "tin-tuc", "type" => "tin-tuc", "menu" => true),
 
     /* Trang tĩnh */
-    array("tbl" => "static", "field" => "id", "source" => "static", "com" => "gioi-thieu", "type" => "gioi-thieu2", "menu" => true),
+    array("tbl" => "static", "field" => "id", "source" => "static", "com" => "gioi-thieu", "type" => "gioi-thieu", "menu" => true),
 
     /* Liên hệ */
     array("tbl" => "", "field" => "id", "source" => "", "com" => "lien-he", "type" => "", "menu" => true),
@@ -139,14 +151,27 @@ if (!empty($com) && !in_array($com, ['tim-kiem', 'account', 'sitemap'])) {
 
 /* Switch coms */
 switch ($com) {
-    case 'san-pham':
+    case 'thung-carton':
         $source = "product";
         $template = isset($_GET['id']) ? "product/product_detail" : "product/product";
         $seo->set('type', isset($_GET['id']) ? "article" : "object");
-        $type = 'san-pham';
-        $titleMain = "Sản phẩm";
+        $type = 'thung-carton';
+        $titleMain = "Thùng carton";
         break;
-
+    case 'in-thung-carton':
+        $source = "product";
+        $template = isset($_GET['id']) ? "product/product_detail" : "product/product";
+        $seo->set('type', isset($_GET['id']) ? "article" : "object");
+        $type = 'in-thung-carton';
+        $titleMain = "In Thùng carton";
+        break;
+    case 'thung-carton-can-mang':
+        $source = "product";
+        $template = isset($_GET['id']) ? "product/product_detail" : "product/product";
+        $seo->set('type', isset($_GET['id']) ? "article" : "object");
+        $type = 'thung-carton-can-mang';
+        $titleMain = "Thùng Carton Cán Màng";
+        break;
     case 'lien-he':
         $source = "contact";
         $template = "contact/contact";
@@ -156,16 +181,16 @@ switch ($com) {
     case 'gioi-thieu':
         $source = "static";
         $template = "static/static";
-        $type = "gioi-thieu2";
+        $type = "gioi-thieu";
         $seo->set('type', 'article');
         $titleMain = "Giới thiệu";
         break;
-    case 'dich-vu':
+    case 'bao-gia':
         $source = "news";
-        $template = isset($_GET['id']) ? "news/news_detail" : "news/news";
+        $template = isset($_GET['id']) ? "news/news_detail" : "news/baogia";
         $seo->set('type', isset($_GET['id']) ? "article" : "object");
         $type = $com;
-        $titleMain = "Dịch vụ";
+        $titleMain = "Báo giá";
         break;
 
     case 'tin-tuc':

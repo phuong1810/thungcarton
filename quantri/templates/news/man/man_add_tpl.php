@@ -26,6 +26,33 @@ function get_tour($id=0)
     $str .= '</select>';
     return $str;
 }
+function get_product($id=0)
+{
+    global $d;
+    if($id)
+    {
+        $temps = $d->rawQueryOne("select id_tour from #_product where id = ? and type = ? limit 0,1",array($id,'san-pham'));
+        $arr_tour = explode(',', $temps['id_tour']);
+        for($i=0;$i<count($arr_tour);$i++) $temp[$i]=$arr_tour[$i];
+    }
+    $row_tour = $d->rawQuery("select tenvi, id from #_news where type = 'hoi-dong' order by stt,id desc");
+    $str = '<select id="product_group" name="product_group[]" class="select multiselect" multiple="multiple" >';
+    for($i=0;$i<count($row_tour);$i++)
+    {
+        if(isset($temp) && count($temp) > 0)
+        {
+            if(in_array($row_tour[$i]['id'],$temp)) $selected = 'selected="selected"';
+            else $selected = '';
+        }
+        else
+        {
+            $selected = '';
+        }
+        $str .= '<option value="'.$row_tour[$i]["id"].'" '.$selected.' /> '.$row_tour[$i]["tenvi"].'</option>';
+    }
+    $str .= '</select>';
+    return $str;
+}
 
 
 if ($act == "add") $labelAct = "Thêm mới";
@@ -188,12 +215,19 @@ $options = (isset($item['options']) && $item['options'] != '') ? json_decode($it
                                         <?= $func->getTour(@$item['id'], 'tour_group', 'news', $type) ?>
                                     </div>
                                 <?php } ?>
+                                <?php if (isset($config['news'][$type]['product']) && $config['news'][$type]['product'] == true) { ?>
+                                    <div class="form-group col-xl-12">
+                                        <label class="d-block" for="id_tours">Danh mục tour:</label>
+                                        <?= $func->getTour(@$item['id'], 'product_group', 'news', $type) ?>
+                                    </div>
+                                <?php } ?>
                                 <?php if (isset($config['news'][$type]['tags']) && $config['news'][$type]['tags'] == true) { ?>
                                     <div class="form-group col-xl-6 col-sm-4">
                                         <label class="d-block" for="id_tags">Danh mục tags:</label>
                                         <?= $func->getTags(@$item['id'], 'dataTags', 'news_tags', $type) ?>
                                     </div>
                                 <?php } ?>
+
                             </div>
                         </div>
                     </div>
@@ -224,6 +258,12 @@ $options = (isset($item['options']) && $item['options'] != '') ? json_decode($it
                             include TEMPLATE . LAYOUT . "image.php";
                             ?>
                         </div>
+                    </div>
+                <?php } ?>
+                <?php if (isset($config['news'][$type]['link']) && $config['news'][$type]['link'] == true) { ?>
+                    <div class="form-group">
+                        <label class="d-block" for="link">Link:</label>
+                        <input type="text" class="form-control text-sm" name="data[link]" id="link" placeholder="link" value="<?= $item['link'] ?>">
                     </div>
                 <?php } ?>
             </div>

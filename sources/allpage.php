@@ -5,21 +5,21 @@ if (!defined('SOURCES')) die("Error");
 $favicon = $cache->get("select photo from #_photo where type = ? and act = ? and find_in_set('hienthi',status) limit 0,1", array('favicon', 'photo_static'), 'fetch', 7200);
 $logo = $cache->get("select id, photo, options from #_photo where type = ? and act = ? limit 0,1", array('logo', 'photo_static'), 'fetch', 7200);
 $social = $cache->get("select photo, link from #_photo where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('social'), 'result', 7200);
+$quytrinh = $cache->get("select name$lang,desc$lang,photo,link from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('quytrinh'), 'result', 7200);
+$banner = $cache->get("select name$lang, photo, link from #_photo where type = ? and act = ? and find_in_set('hienthi',status) limit 0,1", array('banner', 'photo_static'), 'fetch', 7200);
+$visao = $cache->get("select name$lang,desc$lang,photo,link from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('visao'), 'result', 7200);
+
 $gioithieu = $cache->get("select name$lang, desc$lang, photo, photo2, content$lang from #_static where type = ? limit 0,1", array('gioi-thieu'), 'fetch', 7200);
 $bvgioithieu = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('gioithieu'), 'result', 7200);
 $splistmenu = $cache->get("select name$lang, slugvi, slugen, id,photo from #_product_list where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('san-pham'), 'result', 7200);
+$splistmenu1 = $cache->get("select name$lang, slugvi, slugen, id,photo from #_product_list where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('thung-carton'), 'result', 7200);
+$splistmenu2 = $cache->get("select name$lang, slugvi, slugen, id,photo from #_product_list where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('in-thung-carton'), 'result', 7200);
+
 $dichvu = $cache->get("select name$lang,desc$lang from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('dich-vu'), 'result', 7200);
 
 $faq = $cache->get("select name$lang,desc$lang from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('faq'), 'result', 7200);
 
 $tinhtrang = $cache->get("select name$lang,desc$lang,options,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('tinhtrang'), 'result', 7200);
-
-$trangtb = $cache->get("select name$lang, desc$lang, photo, photo2, content$lang from #_static where type = ? limit 0,1", array('trang-tb'), 'fetch', 7200);
-$bvtrangtb = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('bvtrangtb'), 'result', 7200);
-$baogia = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('baogia'), 'result', 7200);
-
-
-
 
 //footer
 $footer = $cache->get("select name$lang, content$lang, photo from #_static where type = ? limit 0,1", array('footer'), 'fetch', 7200);
@@ -30,9 +30,6 @@ $dslienhe = $cache->get("select name$lang,desc$lang,options,photo from #_news wh
 
 
 $thuonghieu = $cache->get("select name$lang, link, photo from #_photo where type = ? and find_in_set('hienthi',status) order by numb, id desc", array('thuonghieu'), 'result', 7200);
-$kinhdoanh = $cache->get("select name$lang,desc$lang,options,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('kinhdoanh'), 'result', 7200);
-$hoatdong = $cache->get("select photo from #_photo where type = ? and find_in_set('hienthi',status) order by numb,id desc limit 4", array('hoatdong'), 'result', 7200);
-$bvhoatdong = $cache->get("select name$lang, desc$lang, content$lang from #_static where type = ? limit 0,1", array('hoat-dong'), 'fetch', 7200);
 
 if($source == 'index'){
     $slider = $cache->get("select name$lang, photo, link,desc$lang,content$lang, link_video,photo2 from #_photo where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('slide'), 'result', 7200);
@@ -40,22 +37,12 @@ if($source == 'index'){
     $slider = $cache->get("select name$lang, photo, link,desc$lang,content$lang from #_photo where type = ? and find_in_set('hienthi',status) order by numb,id desc", array(''.$com.''), 'result', 7200);
 
 }
-$bannersp = $cache->get("select name$lang, photo, link from #_photo where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('bannersp'), 'result', 7200);
-
-
-$whychoose = $cache->get("select name$lang, photo, link from #_photo where type = ? and find_in_set('noibat',status) and find_in_set('hienthi',status) order by numb,id desc", array('whychoose'), 'result', 7200);
-$destinationnb = $cache->get("select name$lang, desc$lang, photo,date_created,slugvi, slugen from #_news where type = ? and find_in_set('hienthi',status) and find_in_set('noibat',status) order by numb,id desc", array('destination'), 'result', 7200);
-$destination = $cache->get("select name$lang, desc$lang, photo,date_created,slugvi, slugen from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('destination'), 'result', 7200);
-$motorcycle = $cache->get("select name$lang, desc$lang, photo,date_created,slugvi, slugen from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('motorcycle'), 'result', 7200);
 
 $sliderabout = $cache->get("select name$lang, photo, link from #_photo where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('sliderabout'), 'result', 7200);
-$selecttour = $cache->get("select name$lang from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('tour'), 'result', 7200);
-$customer = $cache->get("select name$lang, desc$lang, photo,date_created,slugvi, slugen,content$lang from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc limit 10", array('customer'), 'result', 7200);
-$whychoose2 = $cache->get("select name$lang, desc$lang, photo,date_created,slugvi, slugen,content$lang from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc limit 10", array('whychoose2'), 'result', 7200);
 
-$visao = $cache->get("select name$lang from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('visao'), 'result', 7200);
-$bvtour = $cache->get("select name$lang from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('bvtour'), 'result', 7200);
+$visao = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('visao'), 'result', 7200);
 
+$bannersp = $cache->get("select name$lang, photo, link from #_photo where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('bannersp'), 'result', 7200);
 
 
 

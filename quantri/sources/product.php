@@ -320,7 +320,14 @@ function saveMan()
             if (!empty($_POST['slugen'])) $data['slugen'] = $func->changeTitle(htmlspecialchars($_POST['slugen']));
             else $data['slugen'] = (!empty($data['nameen'])) ? $func->changeTitle($data['nameen']) : '';
         }
-
+        /* Tours */
+        if (isset($config['product'][$type]['product']) && $config['product'][$type]['product'] == true) {
+            if ($data) {
+                $data['id_product'] = implode(",", $_POST['product_group']);
+            } else {
+                $data['id_product'] = "";
+            }
+        }
         if (isset($_POST['status'])) {
             $status = '';
             foreach ($_POST['status'] as $attr_column => $attr_value) if ($attr_value != "") $status .= $attr_value . ',';

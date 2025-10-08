@@ -15,7 +15,7 @@ if ($type == 'video-fotorama') {
 }
 
 if ($type == 'video-select') {
-    $video_home = $d->rawQuery("select link_video, id, name$lang from #_photo where type = ? and act <> ? and find_in_set('noibat',status) and find_in_set('hienthi',status) order by numb, id desc", array('video', 'photo_static'));
+    $video_home = $d->rawQuery("select link_video, id, name$lang from #_photo where type = ? and find_in_set('hienthi',status) order by numb, id desc", array('hoatdong'));
     if (count($video_home)) { ?>
         <div class="video-main">
             <iframe width="100%" height="100%" src="//www.youtube.com/embed/<?= $func->getYoutube($video_home[0]['link_video']) ?>" frameborder="0" allowfullscreen></iframe>

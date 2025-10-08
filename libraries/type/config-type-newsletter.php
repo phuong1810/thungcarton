@@ -40,7 +40,7 @@
 
 /* Đăng ký nhận tin */
 $nametype = "dangkytuvan";
-$config['newsletter'][$nametype]['title_main'] = "Đăng ký tư vấn";
+$config['newsletter'][$nametype]['title_main'] = "Đăng ký báo giá";
 $config['newsletter'][$nametype]['file'] = true;
 $config['newsletter'][$nametype]['email'] = true;
 $config['newsletter'][$nametype]['is_send'] = true;

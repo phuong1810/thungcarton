@@ -139,8 +139,9 @@ if ($id != '') {
 
     /* Lấy sản phẩm */
     $where = "";
-    $where = "id_list = ? and type = ? and find_in_set('hienthi',status)";
-    $params = array($idl, $type);
+    // $where = "id_list = ? and type = ? and find_in_set('hienthi',status)";
+    $where = "type = ? and find_in_set('hienthi',status) and find_in_set(?, id_product)";
+    $params = array($type,$idl);
 
     $curPage = $getPage;
     $perPage = 12;

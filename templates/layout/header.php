@@ -4,10 +4,10 @@
       <div class="d-flex">
         <div class="info-header">
           <div class="info-header-v2 address">Địa chỉ: <?=$optsetting['address']?></div>
-          <div  class="info-header-v2 email"><?=$optsetting['email']?></div>
         </div>
         <?php if (!empty($social)) { ?>
           <div class="social">
+            <span>MXH:</span>
             <ul>
               <?php foreach ($social as $v) { ?>
                 <li>
@@ -28,22 +28,25 @@
         <div class="cont-left">
           <a class="logo-header" href="">
             <?= $func->getImage(['sizes' => '', 'upload' => UPLOAD_PHOTO_L, 'image' => $logo['photo'], 'alt' => $setting['name' . $lang]]) ?>
-            <h2 class="ttl">Dây Ni long Thần Sơn</h2>
           </a>
         </div>
         <div class="cont-midd">
           <div class="box-search">
             <div class="search w-clear">
-              <input type="text" id="keyword" placeholder="Nhập từ khoá tìm kiếm" onkeypress="doEnter(event,'keyword');" />
+              <input type="text" id="keyword" placeholder="Thùng Carton" onkeypress="doEnter(event,'keyword');" />
               <p onclick="onSearch('keyword');"></p>
             </div>
 
           </div>
         </div>
         <ul class="cont-right">
-          <li class="hotline">
-            <p>Hotline hỗ trợ</p>
+          <li class="cont hotline">
+            <p>Hotline/Zalo</p>
             <b><?= $optsetting['hotline'] ?></b>
+          </li>
+          <li class="cont email">
+            <p>Email</p>
+            <b><?=$optsetting['email']?></b>
           </li>
         </ul>
       </div>

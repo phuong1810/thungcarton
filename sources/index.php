@@ -1,16 +1,15 @@
 <?php
 if (!defined('SOURCES')) die("Error");
-$default = $cache->get("select photo from #_photo where type = ? and act = ? and find_in_set('hienthi',status) limit 0,1", array('default', 'photo_static'), 'fetch', 7200);
+$default = $cache->get("select photo,id from #_photo where type = ? and act = ? and find_in_set('hienthi',status) limit 0,1", array('default', 'photo_static'), 'fetch', 7200);
 $popup = $cache->get("select name$lang, photo, link from #_photo where type = ? and act = ? and find_in_set('hienthi',status) limit 0,1", array('popup', 'photo_static'), 'fetch', 7200);
 $partner = $cache->get("select name$lang, link, photo from #_photo where type = ? and find_in_set('hienthi',status) order by numb, id desc", array('doitac'), 'result', 7200);
 $splist = $cache->get("select name$lang, slugvi, slugen, id, photo from #_product_list where type = ? and find_in_set('hienthi',status) and find_in_set('noibat',status) order by numb,id desc", array('san-pham'), 'result', 7200);
 
-$luachon = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('luachon'), 'result', 7200);
-$trangtb = $cache->get("select name$lang, desc$lang, photo, photo2, content$lang from #_static where type = ? limit 0,1", array('trang-tb'), 'fetch', 7200);
-$bvtrangtb = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('bvtrangtb'), 'result', 7200);
-$baogia = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('baogia'), 'result', 7200);
+$gialuonre = $cache->get("select name$lang,desc$lang,photo from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('gialuonre'), 'result', 7200);
+$bandangcantim = $cache->get("select name$lang,desc$lang,photo,link from #_news where type = ? and find_in_set('hienthi',status) order by numb,id desc", array('bandangcantim'), 'result', 7200);
 
-$newsnb = $cache->get("select name$lang, desc$lang, photo,date_created,slugvi, slugen from #_news where type = ? and find_in_set('hienthi',status) and find_in_set('noibat',status) order by numb,id desc limit 10", array('tin-tuc'), 'result', 7200);
+$spnb = $cache->get("select name$lang, slugvi, slugen, id, photo,sale_price,regular_price,discount from #_product where (type = 'thung-carton' or type = 'in-thung-carton') and find_in_set('hienthi',status) and find_in_set('noibat',status) order by numb,id desc", array(), 'result', 7200);
+
 
 /* SEO */
 $seoDB = $seo->getOnDB(0, 'setting', 'update', 'setting');

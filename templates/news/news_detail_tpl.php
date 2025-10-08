@@ -37,7 +37,7 @@
     <div class="box-detail">
         <div class="wrap-content">
             <div class="title-global">
-                <div class="ttl">BĂNG KEO THẦN SƠN</div>
+
                 <div class="ttl2">Bài viết khác</div>
             </div>
             <div class="content-main row">
